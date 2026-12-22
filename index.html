@@ -1,16 +1,65 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="apple-itunes-app" content="app-id=6827361753">
-<title>Tankstub: MPG and fuel log</title>
-<meta name="description" content="Tankstub logs every fill-up and shows your real fuel economy and what driving costs you. No account, no ads, no tracking.">
-<link rel="stylesheet" href="./style.css"><style>.app-download{display:inline-block;max-width:100%;box-sizing:border-box;padding:12px 20px;border-radius:12px;background:#213858;color:#fff;font:600 1rem/1.4 system-ui,sans-serif;text-decoration:none;text-align:center}.app-download:hover{text-decoration:underline}.app-download:focus-visible{outline:3px solid currentColor;outline-offset:-6px;text-decoration:underline}</style>
+<link rel="canonical" href="https://joe-simo.github.io/tankstub/">
+<title>Tankstub | MPG and fuel log for iPhone</title>
+<meta name="description" content="Log fill-ups and see full-tank fuel economy and cost per mile. One vehicle is free, and Pro is an optional one-time purchase.">
+<style>:root{--bg:#f7f1ea;--surface:#fffdf9;--ink:#17221d;--muted:#4c5a52;--accent:#0d573f;--on:#ffffff;--band:#e3eee6;--line:#c4d8ca}@media(prefers-color-scheme:dark){:root{--bg:#101712;--surface:#1a241d;--ink:#f2f7f2;--muted:#aebdb2;--accent:#72d3a8;--on:#101712;--band:#172a20;--line:#31483a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999rem;background:var(--surface);padding:.75rem 1rem}.skip:focus{left:1rem;top:1rem;z-index:2}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.25rem}
+.brand{display:inline-flex;align-items:center;gap:.7rem;min-height:56px;font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;padding-top:.5rem;padding-bottom:3rem}
+h1{font-size:clamp(1.85rem,1.1rem + 3.6vw,3.9rem);line-height:1.06;margin:.25rem 0 .75rem;text-wrap:balance;overflow-wrap:anywhere}
+h2{font-size:clamp(1.6rem,1.2rem + 1.6vw,2.5rem);line-height:1.12;margin:0 0 1rem;text-wrap:balance}
+h3{font-size:1.25rem;margin:0 0 .5rem}p{margin:0 0 1rem;max-width:34rem}
+.lead{font-size:clamp(1rem,.9rem + .5vw,1.35rem);color:var(--muted)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.6rem 1.25rem;border-radius:12px;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none;text-align:center}
+.cta:hover{text-decoration:underline}
+.alt{display:flex;align-items:center;min-height:44px}
+.offer{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line)}.offer p{margin:0 0 .25rem}
+figure{margin:0;text-align:center}figure img{display:block;width:100%;max-width:21rem;height:auto;margin:0 auto;border-radius:2.4rem;border:1px solid var(--line);box-shadow:0 24px 48px -24px rgb(0 0 0/.45)}
+figcaption{font-size:.875rem;color:var(--muted);margin:.9rem auto 0;max-width:21rem}
+.stage{background:var(--band);padding:2rem 1rem 1.5rem;border-radius:32px}
+.story{background:var(--surface);border-block:1px solid var(--line);padding:3.5rem 0}
+.story .wrap{display:grid;gap:2.5rem}.story p{color:var(--muted)}
+.gallery{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));align-items:start}
+.pricing{padding-top:3.5rem;padding-bottom:1rem}
+.plans{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.plans>div{background:var(--surface);border:1px solid var(--line);padding:1.5rem}
+.plans ul{list-style:none;padding:0;margin:0}.plans li{padding:.3rem 0}
+.note{color:var(--muted);margin-top:1.5rem;max-width:44rem}
+.again{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.5rem;margin:1.5rem 0 1rem}.alt{font-size:.95rem}
+footer{padding-top:1.5rem;padding-bottom:3rem;color:var(--muted);font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}nav a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:52rem){.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:4rem;padding-top:2rem;padding-bottom:4.5rem}.story .wrap{grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}}
+@media(max-width:22rem){.wrap{padding:0 1rem}}
+h1,h2{font-family:"Avenir Next Condensed","Arial Narrow",system-ui,sans-serif;font-weight:800;letter-spacing:0}.stage{border-radius:8px;border-bottom:10px solid var(--accent)}.cta{border-radius:8px}.plans>div{border-radius:8px;border-left:8px solid var(--accent)}</style>
 </head>
-<body><main>
-<header><a href="./">Tankstub</a></header>
+<body><a class="skip" href="#main">Skip to main content</a>
+<header class="wrap"><a class="brand" href="./">Tankstub</a></header>
+<main id="main" tabindex="-1">
+<div class="hero wrap">
+<div>
 <h1>Your real fuel economy, tank to tank.</h1>
-<p class="lead">Log a fill-up in seconds: odometer, fuel, and what you paid. Tankstub works out your economy from one full tank to the next, and what each mile or kilometer costs you.</p>
-<p><a class="app-download" href="https://apps.apple.com/app/id6827361753">Get Tankstub on the App Store</a></p>
-<p>One vehicle with unlimited fill-ups is free with no time limit. Tankstub Pro is a one-time purchase that adds more vehicles, service reminders, widgets, and monthly and yearly cost reports. No account. No ads. No tracking. Your log stays on your iPhone.</p>
-<nav><a href="support/">Support</a><a href="privacy/">Privacy Policy</a></nav>
-<footer>&copy; 2026 Joseph Simo</footer>
-</main></body></html>
+<p class="lead">Enter the odometer, fuel and price. Tankstub measures from one full tank to the next and shows what each mile or kilometer costs.</p>
+<a class="cta" href="https://apps.apple.com/app/id6827361753">View Tankstub on the App Store</a>
+
+<div class="offer"><p><strong>Free includes one vehicle and unlimited fill-ups.</strong></p><p>Pro adds more vehicles, service reminders and cost reports.</p></div>
+</div>
+<div class="stage"><figure><img src="shots/home-440.png" srcset="shots/home-440.png 440w, shots/home-880.png 880w" sizes="(min-width: 25rem) 21rem, 85vw" width="440" height="956" fetchpriority="high" alt="Tankstub showing 34.4 miles per gallon over 12 full tanks, a cost of 8.9 cents per mile and recent fill-ups"><figcaption>Sample log in Tankstub. Service reminders need Tankstub Pro.</figcaption></figure></div>
+</div>
+<section class="story" aria-labelledby="proof"><div class="wrap">
+<div><h2 id="proof">Partial and missed fill-ups are handled</h2><p>A partial fill adds its fuel to the next full tank. If you forgot to log one, mark it and that tank is left out instead of counted wrong.</p><p>Your economy chart and best tank are free. The first full tank sets the starting point, so economy appears after the second.</p></div>
+<div class="gallery"><figure><img src="shots/edit-440.png" srcset="shots/edit-440.png 440w, shots/edit-880.png 880w" sizes="(min-width: 25rem) 21rem, 85vw" width="440" height="956" loading="lazy" alt="Tankstub fill-up with odometer 46227 miles, 9.9 gallons and 33 dollars and 36 cents, closing a 349 mile tank at 35.3 miles per gallon"><figcaption>Sample fill-up. 349 miles ÷ 9.9 gallons is about 35.3 mpg.</figcaption></figure><figure><img src="shots/trends-440.png" srcset="shots/trends-440.png 440w, shots/trends-880.png 880w" sizes="(min-width: 25rem) 21rem, 85vw" width="440" height="956" loading="lazy" alt="Tankstub trends with a fuel economy line chart, totals and monthly spending bars"><figcaption>Sample data. The spending report needs Tankstub Pro.</figcaption></figure></div>
+</div></section>
+<section class="pricing wrap" aria-labelledby="plans"><h2 id="plans">Free and Pro</h2>
+<div class="plans"><div><h3>Free</h3><ul><li>One vehicle with unlimited fill-ups</li><li>Full-tank economy and cost per mile</li><li>Trends</li><li>CSV import and export</li></ul></div><div><h3>Pro, a one-time purchase</h3><ul><li>More vehicles</li><li>Service reminders</li><li>Widgets</li><li>Monthly and yearly cost reports</li></ul></div></div>
+<p class="note">No account. No ads. No tracking. Your log is stored on your device. Device backups and exported files can hold copies.</p>
+<div class="again"><a class="cta" href="https://apps.apple.com/app/id6827361753">View Tankstub on the App Store</a></div>
+</section>
+</main>
+<footer class="wrap"><nav aria-label="Help and privacy"><a href="support/">Support</a><a href="privacy/">Privacy Policy</a></nav>&copy; 2026 Joseph Simo</footer>
+</body></html>
